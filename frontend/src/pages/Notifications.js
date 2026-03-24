@@ -15,7 +15,7 @@ const Notifications = () => {
   const fetchNotifications = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/notifications`, {
+      const res = await axios.get(`${process.env.REACT_APP_API_URL}/notifications`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setNotifications(res.data.notifications || []);
@@ -30,7 +30,7 @@ const Notifications = () => {
     try {
       const token = localStorage.getItem('token');
       await axios.patch(
-        `${process.env.REACT_APP_API_URL}/api/notifications/${notificationId}/read`,
+        `${process.env.REACT_APP_API_URL}/notifications/${notificationId}/read`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -47,7 +47,7 @@ const Notifications = () => {
     try {
       const token = localStorage.getItem('token');
       await axios.patch(
-        `${process.env.REACT_APP_API_URL}/api/notifications/read-all`,
+        `${process.env.REACT_APP_API_URL}/notifications/read-all`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -62,7 +62,7 @@ const Notifications = () => {
     try {
       const token = localStorage.getItem('token');
       await axios.delete(
-        `${process.env.REACT_APP_API_URL}/api/notifications/${notificationId}`,
+        `${process.env.REACT_APP_API_URL}/notifications/${notificationId}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       

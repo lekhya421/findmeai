@@ -4,8 +4,10 @@ const Match = require('../models/Match');
 const User = require('../models/User');
 
 const connectedUsers = new Map();
+let _ioInstance;
 
 exports.initializeSocket = (io) => {
+  _ioInstance = io;
   // Socket authentication middleware
   io.use(async (socket, next) => {
     try {
@@ -124,4 +126,4 @@ exports.initializeSocket = (io) => {
   });
 };
 
-exports.getIO = () => io;
+exports.getIO = () => _ioInstance;

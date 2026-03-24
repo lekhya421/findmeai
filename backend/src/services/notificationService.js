@@ -50,7 +50,7 @@ exports.sendMatchNotifications = async (match) => {
     const foundItem = populatedMatch.foundItem;
 
     const chatLink = `/chat/${match.chatRoomId}`;
-    const fullChatLink = `${process.env.CLIENT_URL}${chatLink}`;
+    const fullChatLink = `${process.env.FRONTEND_URL || 'http://localhost:3000'}${chatLink}`;
 
     // Create in-app notifications
     await Promise.all([
@@ -165,7 +165,7 @@ const sendPushNotification = async (user, title, body, link) => {
       notification: { title, body },
       data: { link },
       webpush: {
-        fcmOptions: { link: `${process.env.CLIENT_URL}${link}` }
+        fcmOptions: { link: `${process.env.FRONTEND_URL || 'http://localhost:3000'}${link}` }
       }
     });
   } catch (error) {

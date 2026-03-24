@@ -49,7 +49,7 @@ const matchSchema = new mongoose.Schema({
 });
 
 matchSchema.index({ lostUser: 1, foundUser: 1 });
-matchSchema.index({ chatRoomId: 1 });
+// chatRoomId index is already created by unique: true in schema
 matchSchema.index({ status: 1 });
 
 module.exports = mongoose.model('Match', matchSchema);
